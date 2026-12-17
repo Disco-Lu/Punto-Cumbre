@@ -120,25 +120,25 @@ export function RentalModal({
         if (event.currentTarget === event.target) onClose()
       }}
     >
-      <div className="my-8 w-full max-w-xl bg-white shadow-2xl">
+      <div className="my-8 w-full max-w-xl border border-ink/10 bg-card text-ink shadow-2xl">
         {submitted ? (
           <div className="p-8 text-center sm:p-12">
-            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-orange/10 text-orange">
+            <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-accent/15 text-accent-text">
               <Icon name="check" className="h-8 w-8" />
             </div>
-            <div className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-orange">
+            <div className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-accent-text">
               Equipo reservado
             </div>
             <h2 className="mt-2 font-display text-4xl font-bold uppercase">
               Continúa tu compra
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate/60">
+            <p className="mt-4 text-sm leading-relaxed text-ink/60">
               Tu solicitud quedó registrada. Usa el enlace para confirmar
               disponibilidad y coordinar el pago con nuestro equipo.
             </p>
             {lastRequest && (
-              <div className="mt-6 border border-slate/10 bg-snow p-4 text-left">
-                <div className="flex justify-between text-xs text-slate/50">
+              <div className="mt-6 border border-ink/10 bg-snow p-4 text-left">
+                <div className="flex justify-between text-xs text-ink/50">
                   <span>
                     {lastRequest.days} días · {lastRequest.id}
                   </span>
@@ -147,8 +147,8 @@ export function RentalModal({
                     {formatDate(lastRequest.endDate)}
                   </span>
                 </div>
-                <div className="mt-3 flex items-end justify-between gap-4 border-t border-slate/10 pt-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate/45">
+                <div className="mt-3 flex items-end justify-between gap-4 border-t border-ink/10 pt-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-ink/45">
                     Total estimado
                   </span>
                   <span className="font-display text-3xl font-bold">
@@ -163,12 +163,12 @@ export function RentalModal({
               )}`}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 border border-orange bg-orange px-6 text-sm font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-orange-dark"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 border border-accent bg-accent px-6 text-sm font-semibold uppercase tracking-[0.08em] text-accent-fg transition-colors hover:bg-accent-dark"
             >
               <Icon name="cart" /> Ir al enlace de compra
             </a>
             <button
-              className="mt-4 text-xs font-bold uppercase tracking-wider text-slate/45 hover:text-slate"
+              className="mt-4 text-xs font-bold uppercase tracking-wider text-ink/45 hover:text-ink"
               onClick={onClose}
             >
               Volver al catálogo
@@ -176,20 +176,20 @@ export function RentalModal({
           </div>
         ) : (
           <>
-            <div className="flex items-start justify-between border-b border-slate/10 p-6 sm:p-8">
+            <div className="flex items-start justify-between border-b border-ink/10 p-6 sm:p-8">
               <div>
-                <div className="text-xs font-bold uppercase tracking-[0.18em] text-orange">
+                <div className="text-xs font-bold uppercase tracking-[0.18em] text-accent-text">
                   Solicitud de arriendo
                 </div>
                 <h2 className="mt-2 font-display text-3xl font-bold uppercase">
                   {item.name}
                 </h2>
-                <p className="mt-2 text-sm text-slate/55">
+                <p className="mt-2 text-sm text-ink/55">
                   Indícanos tus fechas para confirmar disponibilidad y ajuste.
                 </p>
               </div>
               <button
-                className="p-2 text-slate/45 hover:text-slate"
+                className="p-2 text-ink/45 hover:text-ink"
                 onClick={onClose}
                 aria-label="Cerrar solicitud de arriendo"
               >
@@ -198,17 +198,17 @@ export function RentalModal({
             </div>
             <form onSubmit={submitRental} className="space-y-5 p-6 sm:p-8">
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate/55">
+                <label className="text-xs font-bold uppercase tracking-wider text-ink/55">
                   Fecha de retiro
                   <input
                     required
                     type="date"
                     value={startDate}
                     onChange={(event) => setStartDate(event.target.value)}
-                    className="mt-2 h-12 w-full border border-slate/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal outline-none focus:border-orange"
+                    className="mt-2 h-12 w-full border border-ink/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal text-ink outline-none focus:border-accent"
                   />
                 </label>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate/55">
+                <label className="text-xs font-bold uppercase tracking-wider text-ink/55">
                   Fecha de devolución
                   <input
                     required
@@ -216,30 +216,30 @@ export function RentalModal({
                     min={startDate}
                     value={endDate}
                     onChange={(event) => setEndDate(event.target.value)}
-                    className="mt-2 h-12 w-full border border-slate/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal outline-none focus:border-orange"
+                    className="mt-2 h-12 w-full border border-ink/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal text-ink outline-none focus:border-accent"
                   />
                 </label>
               </div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate/55">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink/55">
                 Nombre completo
                 <input
                   required
                   name="name"
                   placeholder="Tu nombre"
-                  className="mt-2 h-12 w-full border border-slate/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal outline-none placeholder:text-slate/30 focus:border-orange"
+                  className="mt-2 h-12 w-full border border-ink/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal text-ink outline-none placeholder:text-ink/35 focus:border-accent"
                 />
               </label>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate/55">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink/55">
                 Correo electrónico
                 <input
                   required
                   name="email"
                   type="email"
                   placeholder="tu@correo.com"
-                  className="mt-2 h-12 w-full border border-slate/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal outline-none placeholder:text-slate/30 focus:border-orange"
+                  className="mt-2 h-12 w-full border border-ink/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal text-ink outline-none placeholder:text-ink/35 focus:border-accent"
                 />
               </label>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate/55">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink/55">
                 Teléfono
                 <input
                   required
@@ -247,19 +247,19 @@ export function RentalModal({
                   type="tel"
                   maxLength={20}
                   placeholder="+56 9 1234 5678"
-                  className="mt-2 h-12 w-full border border-slate/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal outline-none placeholder:text-slate/30 focus:border-orange"
+                  className="mt-2 h-12 w-full border border-ink/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal text-ink outline-none placeholder:text-ink/35 focus:border-accent"
                 />
               </label>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate/55">
+              <label className="block text-xs font-bold uppercase tracking-wider text-ink/55">
                 Modelo de bota o detalles de la expedición
                 <textarea
                   rows={3}
                   placeholder="Cuéntanos sobre tus botas y la ruta planificada"
-                  className="mt-2 w-full resize-none border border-slate/15 bg-snow p-3 text-sm font-normal normal-case tracking-normal outline-none placeholder:text-slate/30 focus:border-orange"
+                  className="mt-2 w-full resize-none border border-ink/15 bg-snow p-3 text-sm font-normal normal-case tracking-normal text-ink outline-none placeholder:text-ink/35 focus:border-accent"
                 />
               </label>
-              <div className="border border-slate/10 bg-snow p-4">
-                <div className="flex items-center justify-between text-xs text-slate/50">
+              <div className="border border-ink/10 bg-snow p-4">
+                <div className="flex items-center justify-between text-xs text-ink/50">
                   <span>
                     {rentalDays > 0
                       ? `${rentalDays} ${
@@ -269,7 +269,7 @@ export function RentalModal({
                   </span>
                   <span>{currency.format(item.price)} / día</span>
                 </div>
-                <div className="mt-3 flex items-end justify-between border-t border-slate/10 pt-3">
+                <div className="mt-3 flex items-end justify-between border-t border-ink/10 pt-3">
                   <span className="text-xs font-bold uppercase tracking-wider">
                     Total estimado
                   </span>
@@ -278,14 +278,14 @@ export function RentalModal({
                   </span>
                 </div>
                 {rentalDays > 0 && (
-                  <div className="mt-3 border-t border-slate/10 pt-3 text-xs">
+                  <div className="mt-3 border-t border-ink/10 pt-3 text-xs">
                     {availabilityLoading && (
-                      <span className="text-slate/50">
+                      <span className="text-ink/50">
                         Verificando disponibilidad...
                       </span>
                     )}
                     {!availabilityLoading && availabilityError && (
-                      <span className="font-semibold text-red-600">
+                      <span className="font-semibold text-red-600 dark:text-red-400">
                         {availabilityError}
                       </span>
                     )}
@@ -293,8 +293,8 @@ export function RentalModal({
                       <span
                         className={`font-semibold ${
                           availability.esta_disponible
-                            ? "text-green-700"
-                            : "text-red-600"
+                            ? "text-green-700 dark:text-green-400"
+                            : "text-red-600 dark:text-red-400"
                         }`}
                       >
                         {availability.esta_disponible
@@ -306,7 +306,7 @@ export function RentalModal({
                 )}
               </div>
               {submitError && (
-                <p className="border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <p className="border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
                   {submitError}
                 </p>
               )}
@@ -320,7 +320,7 @@ export function RentalModal({
                   : "Reservar y continuar compra"}{" "}
                 <Icon name="arrow" />
               </Button>
-              <p className="text-center text-[11px] text-slate/40">
+              <p className="text-center text-[11px] text-ink/40">
                 La reserva no genera un cobro automático. El pago se coordina en
                 el siguiente paso.
               </p>

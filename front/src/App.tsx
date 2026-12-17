@@ -16,16 +16,21 @@ import {
 } from "@/components/public/LandingSections"
 import { RentalModal } from "@/components/public/RentalModal"
 import { toRentalItem, type RentalItem } from "@/lib/adapters"
+import { isAdminPath, navigateTo, usePathname } from "@/lib/router"
+import { useTheme } from "@/lib/theme"
 
-// Green Software (Code Splitting): el panel admin y su modal de login solo se descargan
-// cuando alguien realmente intenta acceder al panel administrativo.
+// Green Software (Code Splitting): el panel admin y su login solo se descargan
+// cuando se accede explícitamente por la ruta oculta administrativa.
 const AdminView = lazy(() => import("@/components/admin/AdminView"))
 const AdminLogin = lazy(() => import("@/components/admin/AdminLogin"))
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme()
+  const pathname = usePathname()
+  const onAdminRoute = isAdminPath(pathname)
+
   const [adminUser, setAdminUser] = useState<AdminProfile | null>(null)
-  const [adminOpen, setAdminOpen] = useState(false)
-  const [adminLoginOpen, setAdminLoginOpen] = useState(false)
+  const [authChecking, setAuthChecking] = useState(() => isAuthenticated())
   const [rentalItem, setRentalItem] = useState<RentalItem | null>(null)
   const [products, setProducts] = useState<RentalItem[]>([])
   const [catalogLoading, setCatalogLoading] = useState(true)
@@ -53,9 +58,37 @@ export default function App() {
     [reloadCatalog],
   )
 
+  // Redirige silenciosamente cualquier ruta desconocida (ej. /admin, /login) hacia /.
+  useEffect(() => {
+    if (pathname !== "/" && !onAdminRoute) {
+      navigateTo("/", { replace: true })
+    }
+  }, [pathname, onAdminRoute])
+
+  // Anti-indexación dinámica (RNF 002): evita que buscadores indexen la ruta oculta.
+  useEffect(() => {
+    const defaultTitle = "Punto Cumbre Outdoor — Arriendo y Reparación"
+    if (!onAdminRoute) {
+      document.title = defaultTitle
+      return
+    }
+    document.title = "Panel Administrativo — Punto Cumbre Outdoor"
+    const meta = document.createElement("meta")
+    meta.name = "robots"
+    meta.content = "noindex, nofollow"
+    document.head.appendChild(meta)
+    return () => {
+      meta.remove()
+      document.title = defaultTitle
+    }
+  }, [onAdminRoute])
+
   // Valida sesión JWT persistida en sessionStorage.
   useEffect(() => {
-    if (!isAuthenticated()) return
+    if (!isAuthenticated()) {
+      setAuthChecking(false)
+      return
+    }
     let cancelled = false
     getAdminProfile()
       .then((profile) => {
@@ -65,8 +98,10 @@ export default function App() {
         if (!cancelled) {
           logoutAdmin()
           setAdminUser(null)
-          setAdminOpen(false)
         }
+      })
+      .finally(() => {
+        if (!cancelled) setAuthChecking(false)
       })
     return () => {
       cancelled = true
@@ -82,46 +117,69 @@ export default function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
   }
 
-  const handleOpenAdmin = () => {
-    if (adminUser && isAuthenticated()) {
-      setAdminOpen(true)
-    } else {
-      setAdminLoginOpen(true)
-    }
+  const handleAdminExit = () => {
+    navigateTo("/")
   }
 
   const handleAdminLogout = () => {
     logoutAdmin()
     setAdminUser(null)
-    setAdminOpen(false)
+    navigateTo("/", { replace: true })
   }
 
-  if (adminOpen && adminUser) {
+  if (onAdminRoute) {
+    if (authChecking) {
+      return (
+        <div className="grid min-h-screen place-items-center bg-snow text-sm text-ink/55">
+          Verificando sesión...
+        </div>
+      )
+    }
+
+    if (adminUser) {
+      return (
+        <Suspense
+          fallback={
+            <div className="grid min-h-screen place-items-center bg-snow text-sm text-ink/55">
+              Cargando panel administrativo...
+            </div>
+          }
+        >
+          <AdminView
+            adminUser={adminUser}
+            products={products}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onExit={handleAdminExit}
+            onLogout={handleAdminLogout}
+            onReloadCatalog={silentReloadCatalog}
+          />
+        </Suspense>
+      )
+    }
+
     return (
       <Suspense
         fallback={
-          <div className="grid min-h-screen place-items-center bg-snow text-sm text-slate/55">
-            Cargando panel administrativo...
+          <div className="grid min-h-screen place-items-center bg-snow text-sm text-ink/55">
+            Cargando acceso administrativo...
           </div>
         }
       >
-        <AdminView
-          adminUser={adminUser}
-          products={products}
-          onExit={() => setAdminOpen(false)}
-          onLogout={handleAdminLogout}
-          onReloadCatalog={silentReloadCatalog}
+        <AdminLogin
+          onExit={handleAdminExit}
+          onSuccess={(profile) => setAdminUser(profile)}
         />
       </Suspense>
     )
   }
 
   return (
-    <div className="min-h-full bg-snow text-slate">
+    <div className="min-h-full bg-snow text-ink">
       <Header
-        adminUser={adminUser}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onScrollTo={scrollTo}
-        onOpenAdmin={handleOpenAdmin}
       />
 
       <main>
@@ -140,19 +198,6 @@ export default function App() {
 
       {rentalItem && (
         <RentalModal item={rentalItem} onClose={() => setRentalItem(null)} />
-      )}
-
-      {adminLoginOpen && (
-        <Suspense fallback={null}>
-          <AdminLogin
-            onClose={() => setAdminLoginOpen(false)}
-            onSuccess={(profile) => {
-              setAdminUser(profile)
-              setAdminLoginOpen(false)
-              setAdminOpen(true)
-            }}
-          />
-        </Suspense>
       )}
     </div>
   )

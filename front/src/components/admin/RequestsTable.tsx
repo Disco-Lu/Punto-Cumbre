@@ -24,16 +24,16 @@ export function RequestsTable({
 }) {
   if (requests.length === 0) {
     return (
-      <div className="border border-dashed border-slate/20 bg-white p-10 text-center text-sm text-slate/50">
+      <div className="border border-dashed border-ink/20 bg-card p-10 text-center text-sm text-ink/50">
         No hay solicitudes registradas para este filtro.
       </div>
     )
   }
 
   return (
-    <div className="overflow-x-auto border border-slate/10 bg-white">
+    <div className="overflow-x-auto border border-ink/10 bg-card">
       <table className="w-full min-w-[760px] border-collapse text-left">
-        <thead className="bg-slate text-[10px] font-bold uppercase tracking-[0.14em] text-white/55">
+        <thead className="bg-slate text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
           <tr>
             <th className="p-4">Solicitud</th>
             <th className="p-4">Cliente y equipo</th>
@@ -50,31 +50,31 @@ export function RequestsTable({
             return (
               <tr
                 key={request.id}
-                className="border-b border-slate/8 last:border-b-0"
+                className="border-b border-ink/8 last:border-b-0"
               >
-                <td className="p-4 text-xs font-bold text-orange">
+                <td className="p-4 text-xs font-bold text-accent-text">
                   {request.id}
                 </td>
                 <td className="p-4">
                   <div className="text-sm font-semibold">
                     {request.customer}
                   </div>
-                  <div className="mt-0.5 text-xs text-slate/45">
+                  <div className="mt-0.5 text-xs text-ink/45">
                     {request.item}
                   </div>
                   {request.email && (
-                    <div className="mt-0.5 text-[11px] text-slate/35">
+                    <div className="mt-0.5 text-[11px] text-ink/35">
                       {request.email}
                       {request.phone ? ` · ${request.phone}` : ""}
                     </div>
                   )}
                 </td>
-                <td className="p-4 text-xs text-slate/55">
+                <td className="p-4 text-xs text-ink/55">
                   <div>
                     {formatDate(request.startDate)} —{" "}
                     {formatDate(request.endDate)}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-slate/35">
+                  <div className="mt-0.5 text-[11px] text-ink/35">
                     {request.days} {request.days === 1 ? "día" : "días"}
                   </div>
                 </td>
@@ -92,7 +92,7 @@ export function RequestsTable({
                         onClick={() =>
                           onStatusChange(request.reservationId, next)
                         }
-                        className="text-xs font-bold uppercase tracking-wider text-slate transition-colors hover:text-orange disabled:opacity-40"
+                        className="text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:text-accent-text disabled:opacity-40"
                       >
                         {isUpdating
                           ? "Actualizando..."
@@ -109,13 +109,13 @@ export function RequestsTable({
                             onStatusChange(request.reservationId, "cancelada")
                           }
                         }}
-                        className="text-xs font-bold uppercase tracking-wider text-slate/35 transition-colors hover:text-red-600 disabled:opacity-40"
+                        className="text-xs font-bold uppercase tracking-wider text-ink/40 transition-colors hover:text-red-500 disabled:opacity-40"
                       >
                         Cancelar
                       </button>
                     </div>
                   ) : (
-                    <span className="text-xs text-slate/35">
+                    <span className="text-xs text-ink/35">
                       {STATUS_LABELS[request.status]}
                     </span>
                   )}

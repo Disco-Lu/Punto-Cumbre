@@ -1,17 +1,18 @@
 import { useState } from "react"
 import logoImg from "@/imports/punto-cumbre-logo.png"
-import type { AdminProfile } from "@/api"
 import { Icon } from "@/components/ui/Icon"
 import { Button } from "@/components/ui/primitives"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import type { Theme } from "@/lib/theme"
 
 export function Header({
-  adminUser,
+  theme,
+  onToggleTheme,
   onScrollTo,
-  onOpenAdmin,
 }: {
-  adminUser: AdminProfile | null
+  theme: Theme
+  onToggleTheme: () => void
   onScrollTo: (id: string) => void
-  onOpenAdmin: () => void
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -64,16 +65,10 @@ export function Header({
           >
             Contacto
           </button>
-          <button
-            onClick={onOpenAdmin}
-            className="flex items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-white"
-          >
-            <Icon name="admin" className="h-4 w-4" />{" "}
-            {adminUser ? `Panel (${adminUser.username})` : "Administrador"}
-          </button>
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="header" />
           <Button
             variant="primary"
             className="min-h-10 px-5"
@@ -82,13 +77,16 @@ export function Header({
             Planifica tu expedición
           </Button>
         </div>
-        <button
-          className="p-2 text-white lg:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Abrir navegación"
-        >
-          <Icon name={menuOpen ? "close" : "menu"} />
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="header" />
+          <button
+            className="p-2 text-white"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Abrir navegación"
+          >
+            <Icon name={menuOpen ? "close" : "menu"} />
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
@@ -111,17 +109,9 @@ export function Header({
           >
             Contacto
           </button>
-          <button
-            onClick={() => {
-              setMenuOpen(false)
-              onOpenAdmin()
-            }}
-            className="block w-full py-3 text-left text-sm"
-          >
-            {adminUser
-              ? `Panel administrador (${adminUser.username})`
-              : "Vista administrador"}
-          </button>
+          <div className="border-t border-white/10 pt-2">
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="mobile" />
+          </div>
         </div>
       )}
     </header>

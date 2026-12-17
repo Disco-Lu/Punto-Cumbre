@@ -20,6 +20,7 @@ from app.database import Base, get_db
 from app.main import app
 from app.models import Administrador, Categoria, Equipo
 from app.services.auth import create_access_token, get_password_hash
+from app.services.rate_limit import login_rate_limiter
 
 # Hash generado una sola vez para toda la corrida (Green Software: ahorro de CPU)
 TEST_ADMIN_PASSWORD = "admin123"
@@ -71,6 +72,7 @@ async def client(db_session: AsyncSession) -> AsyncGenerator[httpx.AsyncClient, 
     async def override_get_db() -> AsyncGenerator[AsyncSession, None]:
         yield db_session
 
+    login_rate_limiter.reset_all()
     app.dependency_overrides[get_db] = override_get_db
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(
@@ -78,6 +80,7 @@ async def client(db_session: AsyncSession) -> AsyncGenerator[httpx.AsyncClient, 
     ) as async_client:
         yield async_client
     app.dependency_overrides.clear()
+    login_rate_limiter.reset_all()
 
 
 @pytest.fixture

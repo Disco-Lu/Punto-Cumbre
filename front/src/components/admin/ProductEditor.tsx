@@ -65,7 +65,7 @@ export function ProductEditor({
   }
 
   const fieldClass =
-    "mt-2 h-12 w-full border border-slate/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal outline-none placeholder:text-slate/30 focus:border-orange disabled:opacity-60"
+    "mt-2 h-12 w-full border border-ink/15 bg-snow px-3 text-sm font-normal normal-case tracking-normal text-ink outline-none placeholder:text-ink/35 focus:border-accent disabled:opacity-60"
 
   const defaultCategoryId =
     product?.categoryId ?? categories[0]?.id_categoria ?? ""
@@ -77,22 +77,22 @@ export function ProductEditor({
         if (event.currentTarget === event.target && !saving) onClose()
       }}
     >
-      <div className="my-8 w-full max-w-2xl bg-white shadow-2xl">
-        <div className="flex items-start justify-between border-b border-slate/10 p-6 sm:p-8">
+      <div className="my-8 w-full max-w-2xl border border-ink/10 bg-card text-ink shadow-2xl">
+        <div className="flex items-start justify-between border-b border-ink/10 p-6 sm:p-8">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.18em] text-orange">
+            <div className="text-xs font-bold uppercase tracking-[0.18em] text-accent-text">
               Gestión de inventario
             </div>
             <h2 className="mt-2 font-display text-4xl font-bold uppercase">
               {product ? "Editar equipo" : "Nuevo equipo"}
             </h2>
-            <p className="mt-2 text-sm text-slate/50">
+            <p className="mt-2 text-sm text-ink/50">
               Los cambios se guardarán en Supabase y se reflejarán en el
               catálogo público.
             </p>
           </div>
           <button
-            className="p-2 text-slate/45 transition-colors hover:text-slate"
+            className="p-2 text-ink/45 transition-colors hover:text-ink"
             onClick={onClose}
             disabled={saving}
             aria-label="Cerrar editor de equipo"
@@ -103,7 +103,7 @@ export function ProductEditor({
 
         <form onSubmit={submitProduct} className="space-y-5 p-6 sm:p-8">
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate/55">
+            <label className="text-xs font-bold uppercase tracking-wider text-ink/55">
               Nombre del equipo
               <input
                 required
@@ -116,7 +116,7 @@ export function ProductEditor({
                 className={fieldClass}
               />
             </label>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate/55">
+            <label className="text-xs font-bold uppercase tracking-wider text-ink/55">
               Categoría
               <select
                 required
@@ -135,7 +135,7 @@ export function ProductEditor({
                 ))}
               </select>
             </label>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate/55">
+            <label className="text-xs font-bold uppercase tracking-wider text-ink/55">
               Precio diario (CLP)
               <input
                 required
@@ -149,7 +149,7 @@ export function ProductEditor({
                 className={fieldClass}
               />
             </label>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate/55">
+            <label className="text-xs font-bold uppercase tracking-wider text-ink/55">
               Stock (unidades)
               <input
                 required
@@ -164,7 +164,7 @@ export function ProductEditor({
               />
             </label>
           </div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate/55">
+          <label className="block text-xs font-bold uppercase tracking-wider text-ink/55">
             Características / Ficha técnica
             <textarea
               required
@@ -173,14 +173,14 @@ export function ProductEditor({
               disabled={saving}
               defaultValue={product?.detail}
               placeholder="Describe especificaciones técnicas, material, peso y compatibilidad del equipo"
-              className="mt-2 w-full resize-none border border-slate/15 bg-snow p-3 text-sm font-normal normal-case tracking-normal outline-none placeholder:text-slate/30 focus:border-orange disabled:opacity-60"
+              className="mt-2 w-full resize-none border border-ink/15 bg-snow p-3 text-sm font-normal normal-case tracking-normal text-ink outline-none placeholder:text-ink/35 focus:border-accent disabled:opacity-60"
             />
           </label>
 
           {error && (
             <div
               role="alert"
-              className="border-l-2 border-orange bg-orange/8 px-4 py-3 text-sm text-orange-dark"
+              className="border-l-2 border-accent bg-accent/12 px-4 py-3 text-sm text-accent-text"
             >
               {error}
             </div>

@@ -27,21 +27,21 @@ export function CatalogSection({
             El agarre correcto para cada ruta
           </h2>
         </div>
-        <p className="max-w-md text-sm leading-relaxed text-slate/60 sm:text-base">
+        <p className="max-w-md text-sm leading-relaxed text-ink/60 sm:text-base">
           Desde travesías clásicas en glaciar hasta hielo vertical, nuestros
           crampones reciben mantención y ajuste para un desempeño confiable.
         </p>
       </div>
 
       {loading && (
-        <div className="mt-12 border border-slate/10 bg-white p-8 text-center text-sm text-slate/55">
+        <div className="mt-12 border border-ink/10 bg-card p-8 text-center text-sm text-ink/55">
           Cargando catálogo de equipos...
         </div>
       )}
 
       {!loading && error && (
-        <div className="mt-12 flex flex-col items-center gap-4 border border-orange/30 bg-white p-8 text-center">
-          <p className="text-sm text-slate/70">
+        <div className="mt-12 flex flex-col items-center gap-4 border border-accent/40 bg-card p-8 text-center">
+          <p className="text-sm text-ink/70">
             No pudimos cargar el catálogo: {error}
           </p>
           <Button variant="outline" onClick={onRetry}>
@@ -51,7 +51,7 @@ export function CatalogSection({
       )}
 
       {!loading && !error && products.length === 0 && (
-        <div className="mt-12 border border-slate/10 bg-white p-8 text-center text-sm text-slate/55">
+        <div className="mt-12 border border-ink/10 bg-card p-8 text-center text-sm text-ink/55">
           Aún no hay equipos publicados para arriendo.
         </div>
       )}
@@ -60,7 +60,7 @@ export function CatalogSection({
         {products.map((item, index) => (
           <article
             key={item.id}
-            className="group flex flex-col overflow-hidden border border-slate/12 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-orange/60 hover:shadow-[0_18px_50px_rgba(23,32,38,0.12)]"
+            className="group flex flex-col overflow-hidden border border-ink/12 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-[0_18px_50px_rgba(23,32,38,0.12)] dark:hover:shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
           >
             <div className="relative h-64 overflow-hidden bg-slate">
               <img
@@ -69,7 +69,7 @@ export function CatalogSection({
                 className="h-full w-full object-cover grayscale-[20%] transition-transform duration-500 group-hover:scale-105 group-hover:grayscale-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate/80 via-transparent to-transparent" />
-              <div className="absolute left-4 top-4 bg-orange px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+              <div className="absolute left-4 top-4 bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-accent-fg">
                 {item.tag}
               </div>
               <div className="absolute bottom-4 left-4 font-display text-5xl font-bold text-white/20">
@@ -77,23 +77,23 @@ export function CatalogSection({
               </div>
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <div className="text-xs font-bold uppercase tracking-[0.16em] text-orange">
+              <div className="text-xs font-bold uppercase tracking-[0.16em] text-accent-text">
                 {item.use}
               </div>
               <h3 className="mt-2 font-display text-2xl font-bold uppercase leading-none">
                 {item.name}
               </h3>
-              <p className="mt-4 flex-1 text-sm leading-relaxed text-slate/55">
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-ink/55">
                 {item.detail}
               </p>
-              <div className="mt-5 flex items-end justify-between border-t border-slate/10 pt-4">
+              <div className="mt-5 flex items-end justify-between border-t border-ink/10 pt-4">
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate/35">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-ink/35">
                     Desde
                   </div>
                   <div className="font-display text-2xl font-bold">
                     {currency.format(item.price)}
-                    <span className="text-sm text-slate/40"> / día</span>
+                    <span className="text-sm text-ink/40"> / día</span>
                   </div>
                 </div>
               </div>
@@ -109,14 +109,14 @@ export function CatalogSection({
         ))}
       </div>
 
-      <div className="mt-7 flex flex-col items-start justify-between gap-4 border border-slate/10 bg-white p-5 sm:flex-row sm:items-center">
+      <div className="mt-7 flex flex-col items-start justify-between gap-4 border border-ink/10 bg-card p-5 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
           <Icon
             name="calendar"
-            className="mt-0.5 h-5 w-5 shrink-0 text-orange"
+            className="mt-0.5 h-5 w-5 shrink-0 text-accent-text"
           />
-          <p className="text-sm leading-relaxed text-slate/60">
-            <strong className="text-slate">
+          <p className="text-sm leading-relaxed text-ink/60">
+            <strong className="text-ink">
               La disponibilidad depende de las fechas seleccionadas.
             </strong>{" "}
             Envía tu solicitud y confirmaremos stock, ajuste y detalles del

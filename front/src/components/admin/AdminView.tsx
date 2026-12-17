@@ -16,6 +16,8 @@ import {
 } from "@/api"
 import { Icon, type IconName } from "@/components/ui/Icon"
 import { Button, SectionLabel } from "@/components/ui/primitives"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import type { Theme } from "@/lib/theme"
 import {
   currency,
   STATUS_LABELS,
@@ -38,12 +40,16 @@ const STATUS_FILTERS: readonly [EstadoReserva | "todas", string][] = [
 export default function AdminView({
   adminUser,
   products,
+  theme,
+  onToggleTheme,
   onExit,
   onLogout,
   onReloadCatalog,
 }: {
   adminUser: AdminProfile
   products: RentalItem[]
+  theme: Theme
+  onToggleTheme: () => void
   onExit: () => void
   onLogout: () => void
   onReloadCatalog: () => Promise<void>
@@ -254,8 +260,8 @@ export default function AdminView({
   const registeredRevenue = metrics?.finanzas.total_ingresos ?? 0
 
   return (
-    <div className="min-h-screen bg-snow text-slate lg:grid lg:grid-cols-[280px_1fr]">
-      <aside className="flex flex-col bg-slate p-6 text-white lg:min-h-screen lg:p-8">
+    <div className="min-h-screen bg-snow text-ink lg:grid lg:grid-cols-[280px_1fr]">
+      <aside className="flex flex-col border-r border-white/10 bg-slate p-6 text-white lg:min-h-screen lg:p-8">
         <div className="w-full">
           <div className="flex items-center gap-3 border-b border-white/10 pb-7">
             <span className="grid h-14 w-14 overflow-hidden rounded-full bg-white">
@@ -288,7 +294,7 @@ export default function AdminView({
                 onClick={() => setSection(id)}
                 className={`flex min-h-12 items-center gap-3 px-4 text-left text-sm font-semibold transition-colors ${
                   section === id
-                    ? "bg-orange text-white"
+                    ? "bg-accent text-accent-fg"
                     : "text-white/55 hover:bg-white/5 hover:text-white"
                 }`}
               >
@@ -299,6 +305,7 @@ export default function AdminView({
         </div>
 
         <div className="mt-8 space-y-2 border-t border-white/10 pt-6 lg:mt-auto">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="sidebar" />
           <button
             onClick={onExit}
             className="flex min-h-11 w-full items-center gap-3 px-4 text-sm font-semibold text-white/55 transition-colors hover:text-white"
@@ -307,7 +314,7 @@ export default function AdminView({
           </button>
           <button
             onClick={onLogout}
-            className="flex min-h-11 w-full items-center gap-3 px-4 text-sm font-semibold text-orange-soft/85 transition-colors hover:bg-white/5 hover:text-orange-soft"
+            className="flex min-h-11 w-full items-center gap-3 px-4 text-sm font-semibold text-accent-soft/90 transition-colors hover:bg-white/5 hover:text-accent-soft"
           >
             <Icon name="logout" className="h-5 w-5" /> Cerrar sesión
           </button>
@@ -315,7 +322,7 @@ export default function AdminView({
       </aside>
 
       <main className="p-5 sm:p-8 lg:p-12">
-        <header className="flex flex-col justify-between gap-5 border-b border-slate/10 pb-8 sm:flex-row sm:items-end">
+        <header className="flex flex-col justify-between gap-5 border-b border-ink/10 pb-8 sm:flex-row sm:items-end">
           <div>
             <SectionLabel>Operación diaria en tiempo real</SectionLabel>
             <h1 className="font-display text-5xl font-bold uppercase leading-none">
@@ -333,7 +340,7 @@ export default function AdminView({
                 void onReloadCatalog()
               }}
               disabled={syncing}
-              className="border border-slate/15 bg-white px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate/70 transition-colors hover:border-orange hover:text-orange disabled:opacity-50"
+              className="border border-ink/15 bg-card px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-ink/70 transition-colors hover:border-accent hover:text-accent-text disabled:opacity-50"
             >
               {syncing
                 ? "Sincronizando..."
@@ -349,7 +356,7 @@ export default function AdminView({
                 <div className="text-sm font-semibold">
                   {adminUser.username}
                 </div>
-                <div className="text-xs text-slate/45">
+                <div className="text-xs text-ink/45">
                   Sesión JWT activa · ID #{adminUser.id_admin}
                 </div>
               </div>
@@ -360,7 +367,7 @@ export default function AdminView({
         {panelError && (
           <div
             role="alert"
-            className="mt-6 flex items-center justify-between gap-4 border-l-2 border-orange bg-orange/8 px-4 py-3 text-sm text-orange-dark"
+            className="mt-6 flex items-center justify-between gap-4 border-l-2 border-accent bg-accent/12 px-4 py-3 text-sm text-accent-text"
           >
             <span>{panelError}</span>
             <button
@@ -373,7 +380,7 @@ export default function AdminView({
         )}
 
         {loading && !metrics ? (
-          <div className="mt-8 border border-slate/10 bg-white p-10 text-center text-sm text-slate/55">
+          <div className="mt-8 border border-ink/10 bg-card p-10 text-center text-sm text-ink/55">
             Cargando datos en tiempo real desde Supabase...
           </div>
         ) : (
@@ -417,18 +424,18 @@ export default function AdminView({
                   ).map(([label, value, icon, badge]) => (
                     <article
                       key={label}
-                      className="border border-slate/10 bg-white p-6"
+                      className="border border-ink/10 bg-card p-6"
                     >
-                      <div className="flex items-center justify-between text-orange">
+                      <div className="flex items-center justify-between text-accent-text">
                         <Icon name={icon} className="h-6 w-6" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate/40">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink/40">
                           {badge}
                         </span>
                       </div>
                       <div className="mt-8 font-display text-4xl font-bold uppercase">
                         {value}
                       </div>
-                      <div className="mt-1 text-sm text-slate/50">{label}</div>
+                      <div className="mt-1 text-sm text-ink/50">{label}</div>
                     </article>
                   ))}
                 </div>
@@ -439,7 +446,7 @@ export default function AdminView({
                     </h2>
                     <button
                       onClick={() => setSection("solicitudes")}
-                      className="text-xs font-bold uppercase tracking-wider text-orange"
+                      className="text-xs font-bold uppercase tracking-wider text-accent-text"
                     >
                       Ver todas ({requests.length})
                     </button>
@@ -463,8 +470,8 @@ export default function AdminView({
                         onClick={() => setStatusFilter(value)}
                         className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                           statusFilter === value
-                            ? "bg-orange text-white"
-                            : "border border-slate/15 bg-white text-slate/60 hover:border-orange hover:text-slate"
+                            ? "bg-accent text-accent-fg"
+                            : "border border-ink/15 bg-card text-ink/60 hover:border-accent hover:text-ink"
                         }`}
                       >
                         {label}
@@ -495,7 +502,7 @@ export default function AdminView({
                     <h2 className="font-display text-2xl font-bold uppercase">
                       Catálogo de productos
                     </h2>
-                    <p className="mt-1 text-sm text-slate/50">
+                    <p className="mt-1 text-sm text-ink/50">
                       {products.length} equipos publicados en Supabase
                     </p>
                   </div>
@@ -512,7 +519,7 @@ export default function AdminView({
                     {products.map((item) => (
                       <article
                         key={item.id}
-                        className="flex gap-5 border border-slate/10 bg-white p-5"
+                        className="flex gap-5 border border-ink/10 bg-card p-5"
                       >
                         <img
                           src={item.image}
@@ -521,10 +528,10 @@ export default function AdminView({
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-orange">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-accent-text">
                               {item.use}
                             </span>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate/45">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-ink/45">
                               Stock: {item.stock}
                             </span>
                           </div>
@@ -533,22 +540,22 @@ export default function AdminView({
                           </h3>
                           <div className="mt-3 text-sm font-semibold">
                             {currency.format(item.price)}{" "}
-                            <span className="font-normal text-slate/40">
+                            <span className="font-normal text-ink/40">
                               / día
                             </span>
                           </div>
-                          <div className="mt-4 flex items-center gap-4 border-t border-slate/10 pt-3">
+                          <div className="mt-4 flex items-center gap-4 border-t border-ink/10 pt-3">
                             <button
                               onClick={() => setProductEditor({ product: item })}
                               disabled={deletingProductId === item.id}
-                              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate/55 transition-colors hover:text-orange disabled:opacity-40"
+                              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink/55 transition-colors hover:text-accent-text disabled:opacity-40"
                             >
                               <Icon name="edit" className="h-4 w-4" /> Editar
                             </button>
                             <button
                               onClick={() => void handleDeleteProduct(item)}
                               disabled={deletingProductId === item.id}
-                              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate/40 transition-colors hover:text-orange-dark disabled:opacity-40"
+                              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink/40 transition-colors hover:text-red-500 disabled:opacity-40"
                             >
                               <Icon name="trash" className="h-4 w-4" />{" "}
                               {deletingProductId === item.id
@@ -561,15 +568,15 @@ export default function AdminView({
                     ))}
                   </div>
                 ) : (
-                  <div className="border border-dashed border-slate/20 bg-white p-12 text-center">
+                  <div className="border border-dashed border-ink/20 bg-card p-12 text-center">
                     <Icon
                       name="package"
-                      className="mx-auto h-10 w-10 text-slate/25"
+                      className="mx-auto h-10 w-10 text-ink/25"
                     />
                     <h3 className="mt-4 font-display text-2xl font-bold uppercase">
                       Inventario vacío
                     </h3>
-                    <p className="mt-2 text-sm text-slate/45">
+                    <p className="mt-2 text-sm text-ink/45">
                       Agrega el primer equipo para publicarlo en el catálogo.
                     </p>
                   </div>

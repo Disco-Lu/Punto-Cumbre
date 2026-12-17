@@ -43,6 +43,48 @@ async def test_login_admin_valido_invalido_y_rutas_protegidas(
     assert r_me.json()["username"] == "admin"
 
 
+async def test_login_admin_bloquea_fuerza_bruta_con_429(
+    client: httpx.AsyncClient,
+):
+    """RNF 002: Bloquea IP tras 5 intentos fallidos en 15 minutos con HTTP 429."""
+    attacker_headers = {"X-Forwarded-For": "203.0.113.10"}
+
+    # 5 intentos fallidos permitidos -> 401 cada uno
+    for _ in range(5):
+        r_fail = await client.post(
+            "/api/v1/admin/auth/login",
+            headers=attacker_headers,
+            json={"username": "admin", "password": "incorrecta"},
+        )
+        assert r_fail.status_code == 401
+
+    # 6to intento bloqueado incluso con la contraseña correcta -> 429 + Retry-After
+    r_blocked = await client.post(
+        "/api/v1/admin/auth/login",
+        headers=attacker_headers,
+        json={"username": "admin", "password": "admin123"},
+    )
+    assert r_blocked.status_code == 429
+    assert "retry-after" in r_blocked.headers
+    assert int(r_blocked.headers["retry-after"]) > 0
+
+    # Otra IP distinta no está bloqueada y puede iniciar sesión limpiando sus intentos previos
+    other_headers = {"X-Forwarded-For": "10.0.0.99"}
+    r_other_fail = await client.post(
+        "/api/v1/admin/auth/login",
+        headers=other_headers,
+        json={"username": "admin", "password": "incorrecta"},
+    )
+    assert r_other_fail.status_code == 401
+
+    r_other_ok = await client.post(
+        "/api/v1/admin/auth/login",
+        headers=other_headers,
+        json={"username": "admin", "password": "admin123"},
+    )
+    assert r_other_ok.status_code == 200
+
+
 # ── CRUD Categorías y Equipos (RF 008, HU07, HU09) ───────────────────────────
 
 async def test_crud_categorias_e_integridad_referencial(

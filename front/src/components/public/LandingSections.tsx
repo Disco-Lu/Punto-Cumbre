@@ -75,7 +75,7 @@ export function HeroAndBenefits({
             </SectionLabel>
             <h1 className="font-display max-w-4xl text-6xl font-bold uppercase leading-[0.88] tracking-[-0.02em] sm:text-7xl lg:text-[104px]">
               Equipa y repara para tu{" "}
-              <span className="text-orange-soft">próxima expedición</span>
+              <span className="text-accent-soft">próxima expedición</span>
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/72 sm:text-lg">
               Arriendo de equipo técnico y reparación especializada para quienes
@@ -101,7 +101,7 @@ export function HeroAndBenefits({
                 key={number}
                 className="border-l border-white/20 pl-4 first:border-l-0 first:pl-0 sm:pl-6"
               >
-                <div className="font-display text-lg font-bold text-orange-soft">
+                <div className="font-display text-lg font-bold text-accent-soft">
                   {number}
                 </div>
                 <div className="mt-1 text-[10px] uppercase tracking-wider text-white/55 sm:text-xs">
@@ -113,19 +113,19 @@ export function HeroAndBenefits({
         </div>
       </section>
 
-      <section className="border-b border-slate/10 bg-white">
+      <section className="border-b border-ink/10 bg-card">
         <div className="mx-auto grid max-w-7xl gap-0 px-5 sm:grid-cols-3 lg:px-8">
           {BENEFITS.map(([icon, title, text]) => (
             <div
               key={title}
-              className="flex gap-4 border-b border-slate/10 py-7 sm:border-b-0 sm:border-r sm:px-7 sm:first:pl-0 sm:last:border-r-0"
+              className="flex gap-4 border-b border-ink/10 py-7 sm:border-b-0 sm:border-r sm:px-7 sm:first:pl-0 sm:last:border-r-0"
             >
-              <Icon name={icon} className="h-6 w-6 shrink-0 text-orange" />
+              <Icon name={icon} className="h-6 w-6 shrink-0 text-accent-text" />
               <div>
                 <h2 className="font-display text-lg font-semibold uppercase tracking-wide">
                   {title}
                 </h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate/55">
+                <p className="mt-1 text-sm leading-relaxed text-ink/55">
                   {text}
                 </p>
               </div>
@@ -167,7 +167,7 @@ export function RepairsAndContact({
                 className="group border-b border-white/12 py-9 last:border-b-0 lg:border-b-0 lg:border-r lg:px-9 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-14 w-14 place-items-center border border-orange/50 text-orange-soft transition-colors group-hover:bg-orange group-hover:text-white">
+                  <span className="grid h-14 w-14 place-items-center border border-accent-soft/60 text-accent-soft transition-colors group-hover:bg-accent group-hover:text-accent-fg">
                     <Icon name={service.icon} className="h-7 w-7" />
                   </span>
                   <span className="font-display text-5xl font-bold text-white/[0.06]">
@@ -180,7 +180,7 @@ export function RepairsAndContact({
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">
                   {service.detail}
                 </p>
-                <div className="mt-7 border-t border-white/10 pt-5 text-xs font-semibold uppercase tracking-[0.12em] text-orange-soft">
+                <div className="mt-7 border-t border-white/10 pt-5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-soft">
                   {service.work}
                 </div>
               </article>
@@ -208,16 +208,16 @@ export function RepairsAndContact({
         </div>
       </section>
 
-      <section id="contact" className="bg-orange text-white">
+      <section id="contact" className="bg-accent text-accent-fg">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1fr_auto] lg:items-center lg:px-8">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.22em] text-white/65">
+            <div className="text-xs font-bold uppercase tracking-[0.22em] text-accent-fg/70">
               Listos para la montaña
             </div>
             <h2 className="mt-3 font-display text-4xl font-bold uppercase sm:text-5xl">
               Conversa con quienes conocen el equipo
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-accent-fg/80">
               Visita nuestro taller en Santiago o contáctanos para consultar
               disponibilidad y evaluar reparaciones.
             </p>
@@ -225,13 +225,13 @@ export function RepairsAndContact({
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <a
               href="mailto:hola@puntocumbre.cl"
-              className="inline-flex min-h-12 items-center gap-3 border border-white/35 px-5 text-sm font-semibold transition-colors hover:bg-white hover:text-orange"
+              className="inline-flex min-h-12 items-center gap-3 border border-accent-fg/35 px-5 text-sm font-semibold transition-colors hover:bg-accent-fg hover:text-accent"
             >
               <Icon name="mail" /> hola@puntocumbre.cl
             </a>
             <a
               href="tel:+56961428080"
-              className="inline-flex min-h-12 items-center gap-3 border border-white/35 px-5 text-sm font-semibold transition-colors hover:bg-white hover:text-orange"
+              className="inline-flex min-h-12 items-center gap-3 border border-accent-fg/35 px-5 text-sm font-semibold transition-colors hover:bg-accent-fg hover:text-accent"
             >
               <Icon name="phone" /> +56 9 6142 8080
             </a>

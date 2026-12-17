@@ -17,10 +17,12 @@ export type IconName =
   | "mail"
   | "map"
   | "menu"
+  | "moon"
   | "package"
   | "phone"
   | "plus"
   | "shield"
+  | "sun"
   | "tent"
   | "tool"
   | "trash"
@@ -98,6 +100,7 @@ const PATHS: Record<IconName, ReactNode> = {
     </>
   ),
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  moon: <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />,
   package: (
     <>
       <path d="m4 7 8-4 8 4-8 4-8-4Z" />
@@ -113,6 +116,12 @@ const PATHS: Record<IconName, ReactNode> = {
     <>
       <path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3Z" />
       <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41" />
     </>
   ),
   tent: (

@@ -12,11 +12,11 @@ export function Button({
 }) {
   const variants = {
     primary:
-      "border-orange bg-orange text-white hover:border-orange-dark hover:bg-orange-dark",
-    dark: "border-slate bg-slate text-white hover:border-slate-light hover:bg-slate-light",
-    light: "border-white bg-white text-slate hover:bg-snow",
+      "border-accent bg-accent text-accent-fg hover:border-accent-dark hover:bg-accent-dark",
+    dark: "border-slate bg-slate text-white hover:border-slate-light hover:bg-slate-light dark:border-ink/20",
+    light: "border-white bg-white text-[#123c24] hover:bg-white/90",
     outline:
-      "border-slate/20 bg-transparent text-slate hover:border-orange hover:text-orange",
+      "border-ink/20 bg-transparent text-ink hover:border-accent hover:text-accent-text",
   }
 
   return (
@@ -39,10 +39,10 @@ export function SectionLabel({
   return (
     <div
       className={`mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] ${
-        light ? "text-orange-soft" : "text-orange"
+        light ? "text-accent-soft" : "text-accent-text"
       }`}
     >
-      <span className="h-px w-9 bg-current" />
+      <span className={`h-px w-9 ${light ? "bg-accent-soft" : "bg-accent"}`} />
       {children}
     </div>
   )
@@ -50,11 +50,11 @@ export function SectionLabel({
 
 export function StatusBadge({ status }: { status: EstadoReserva }) {
   const styles: Record<EstadoReserva, string> = {
-    pendiente: "bg-orange/12 text-orange-dark",
-    confirmada: "bg-slate/10 text-slate",
+    pendiente: "bg-accent/20 text-accent-text",
+    confirmada: "bg-ink/10 text-ink",
     en_arriendo: "bg-secondary/15 text-secondary",
-    devuelta: "bg-green-100 text-green-800",
-    cancelada: "bg-red-100 text-red-700",
+    devuelta: "bg-green-100 text-green-800 dark:bg-green-950/60 dark:text-green-300",
+    cancelada: "bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300",
   }
 
   return (
