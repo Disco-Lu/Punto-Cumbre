@@ -26,6 +26,7 @@ export type IconName =
   | "tent"
   | "tool"
   | "trash"
+  | "wallet"
 
 const PATHS: Record<IconName, ReactNode> = {
   arrow: <path d="M4 12h15M14 6l6 6-6 6" />,
@@ -135,6 +136,12 @@ const PATHS: Record<IconName, ReactNode> = {
   ),
   trash: (
     <path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6" />
+  ),
+  wallet: (
+    <>
+      <rect x="3" y="6" width="18" height="13" rx="2" />
+      <path d="M3 10h18M16 14h2" />
+    </>
   ),
 }
 

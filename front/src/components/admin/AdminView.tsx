@@ -8,13 +8,15 @@ import {
   eliminarEquipo,
   getAdminReservas,
   getCategorias,
+  getDetalleIngresos,
   getMetricasDashboard,
   type AdminProfile,
   type Categoria,
+  type DetalleIngresosResponse,
   type EstadoReserva,
   type MetricasDashboard,
 } from "@/api"
-import { Icon, type IconName } from "@/components/ui/Icon"
+import { Icon } from "@/components/ui/Icon"
 import { Button, SectionLabel } from "@/components/ui/primitives"
 import { ThemeToggle } from "@/components/ui/ThemeToggle"
 import type { Theme } from "@/lib/theme"
@@ -25,6 +27,8 @@ import {
   type RentalItem,
   type RentalRequest,
 } from "@/lib/adapters"
+import { DashboardPanel } from "./DashboardPanel"
+import { IngresosPanel } from "./IngresosPanel"
 import { ProductEditor, type ProductFormData } from "./ProductEditor"
 import { RequestsTable } from "./RequestsTable"
 
@@ -55,8 +59,18 @@ export default function AdminView({
   onReloadCatalog: () => Promise<void>
 }) {
   const [section, setSection] = useState<
-    "resumen" | "solicitudes" | "inventario"
+    "resumen" | "ingresos" | "solicitudes" | "inventario"
   >("resumen")
+  const initialYear = Math.max(2026, new Date().getFullYear())
+  const initialMonth =
+    initialYear === 2026
+      ? Math.max(11, new Date().getMonth() + 1)
+      : new Date().getMonth() + 1
+  const [ingresosYear, setIngresosYear] = useState(initialYear)
+  const [ingresosMonth, setIngresosMonth] = useState(initialMonth)
+  const [ingresosData, setIngresosData] =
+    useState<DetalleIngresosResponse | null>(null)
+  const [ingresosLoading, setIngresosLoading] = useState(false)
   const [statusFilter, setStatusFilter] = useState<EstadoReserva | "todas">(
     "todas",
   )
@@ -120,6 +134,28 @@ export default function AdminView({
   useEffect(() => {
     void refreshAdminData(false)
   }, [refreshAdminData])
+
+  const loadIngresos = useCallback(
+    async (anio: number, mes: number) => {
+      setIngresosLoading(true)
+      try {
+        const res = await getDetalleIngresos(anio, mes)
+        setIngresosData(res)
+        setPanelError(null)
+      } catch (err: unknown) {
+        handleApiError(err, "No pudimos cargar el detalle de ingresos.")
+      } finally {
+        setIngresosLoading(false)
+      }
+    },
+    [handleApiError],
+  )
+
+  useEffect(() => {
+    if (section === "ingresos") {
+      void loadIngresos(ingresosYear, ingresosMonth)
+    }
+  }, [section, ingresosYear, ingresosMonth, loadIngresos])
 
   // Sincronización en tiempo real (Green Software): solo consulta si la pestaña está visible.
   useEffect(() => {
@@ -245,20 +281,6 @@ export default function AdminView({
     URL.revokeObjectURL(url)
   }
 
-  const activeCount = metrics
-    ? (metrics.resumen_reservas.por_estado.pendiente ?? 0) +
-      (metrics.resumen_reservas.por_estado.confirmada ?? 0) +
-      (metrics.resumen_reservas.por_estado.en_arriendo ?? 0)
-    : requests.filter(
-        (r) => r.status !== "devuelta" && r.status !== "cancelada",
-      ).length
-
-  const projectedRevenue = requests
-    .filter((r) => r.status !== "cancelada")
-    .reduce((sum, req) => sum + req.total, 0)
-
-  const registeredRevenue = metrics?.finanzas.total_ingresos ?? 0
-
   return (
     <div className="min-h-screen bg-snow text-ink lg:grid lg:grid-cols-[280px_1fr]">
       <aside className="flex flex-col border-r border-white/10 bg-slate p-6 text-white lg:min-h-screen lg:p-8">
@@ -281,10 +303,11 @@ export default function AdminView({
             </div>
           </div>
 
-          <nav className="mt-8 grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
+          <nav className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
             {(
               [
                 ["resumen", "dashboard", "Resumen"],
+                ["ingresos", "wallet", "Ingresos"],
                 ["solicitudes", "calendar", "Solicitudes"],
                 ["inventario", "package", "Inventario"],
               ] as const
@@ -328,9 +351,11 @@ export default function AdminView({
             <h1 className="font-display text-5xl font-bold uppercase leading-none">
               {section === "resumen"
                 ? "Resumen general"
-                : section === "solicitudes"
-                  ? "Solicitudes de arriendo"
-                  : "Inventario"}
+                : section === "ingresos"
+                  ? "Ingresos detallados"
+                  : section === "solicitudes"
+                    ? "Solicitudes de arriendo"
+                    : "Inventario"}
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-4">
@@ -338,6 +363,9 @@ export default function AdminView({
               onClick={() => {
                 void refreshAdminData(true)
                 void onReloadCatalog()
+                if (section === "ingresos") {
+                  void loadIngresos(ingresosYear, ingresosMonth)
+                }
               }}
               disabled={syncing}
               className="border border-ink/15 bg-card px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-ink/70 transition-colors hover:border-accent hover:text-accent-text disabled:opacity-50"
@@ -385,79 +413,29 @@ export default function AdminView({
           </div>
         ) : (
           <>
-            {section === "resumen" && (
-              <>
-                <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                  {(
-                    [
-                      [
-                        "Solicitudes activas",
-                        String(activeCount),
-                        "calendar",
-                        metrics
-                          ? `${metrics.resumen_reservas.por_estado.pendiente} pend. · ${metrics.resumen_reservas.por_estado.confirmada} conf. · ${metrics.resumen_reservas.por_estado.en_arriendo} en curso`
-                          : "En vivo",
-                      ],
-                      [
-                        registeredRevenue > 0
-                          ? "Ingresos registrados"
-                          : "Ingresos proyectados",
-                        currency.format(
-                          registeredRevenue > 0
-                            ? registeredRevenue
-                            : projectedRevenue,
-                        ),
-                        "cart",
-                        registeredRevenue > 0
-                          ? `${metrics?.finanzas.transacciones_count ?? 0} pagos · Proy. ${currency.format(projectedRevenue)}`
-                          : `${metrics?.clientes.total_registrados ?? 0} clientes registrados`,
-                      ],
-                      [
-                        "Equipos en catálogo",
-                        String(
-                          metrics?.catalogo.total_equipos ?? products.length,
-                        ),
-                        "package",
-                        `${metrics?.catalogo.stock_total_unidades ?? 0} unidades · ${metrics?.catalogo.total_categorias ?? categories.length} categorías`,
-                      ],
-                    ] as [string, string, IconName, string][]
-                  ).map(([label, value, icon, badge]) => (
-                    <article
-                      key={label}
-                      className="border border-ink/10 bg-card p-6"
-                    >
-                      <div className="flex items-center justify-between text-accent-text">
-                        <Icon name={icon} className="h-6 w-6" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink/40">
-                          {badge}
-                        </span>
-                      </div>
-                      <div className="mt-8 font-display text-4xl font-bold uppercase">
-                        {value}
-                      </div>
-                      <div className="mt-1 text-sm text-ink/50">{label}</div>
-                    </article>
-                  ))}
-                </div>
-                <div className="mt-8">
-                  <div className="mb-4 flex items-center justify-between">
-                    <h2 className="font-display text-2xl font-bold uppercase">
-                      Actividad reciente
-                    </h2>
-                    <button
-                      onClick={() => setSection("solicitudes")}
-                      className="text-xs font-bold uppercase tracking-wider text-accent-text"
-                    >
-                      Ver todas ({requests.length})
-                    </button>
-                  </div>
-                  <RequestsTable
-                    requests={requests.slice(0, 5)}
-                    updatingId={updatingReservationId}
-                    onStatusChange={handleStatusChange}
-                  />
-                </div>
-              </>
+            {section === "resumen" && metrics && (
+              <DashboardPanel
+                metrics={metrics}
+                onGoToIngresos={() => setSection("ingresos")}
+                onGoToSolicitudes={() => setSection("solicitudes")}
+                onGoToInventario={() => setSection("inventario")}
+              />
+            )}
+
+            {section === "ingresos" && (
+              <IngresosPanel
+                data={ingresosData}
+                loading={ingresosLoading}
+                selectedYear={ingresosYear}
+                selectedMonth={ingresosMonth}
+                onSelectYear={(year) => {
+                  setIngresosYear(year)
+                  if (year === 2026 && ingresosMonth < 11) {
+                    setIngresosMonth(11)
+                  }
+                }}
+                onSelectMonth={setIngresosMonth}
+              />
             )}
 
             {section === "solicitudes" && (

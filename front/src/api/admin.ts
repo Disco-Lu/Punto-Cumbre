@@ -9,6 +9,7 @@ import type {
   AdminProfile,
   Categoria,
   CategoriaCreate,
+  DetalleIngresosResponse,
   Equipo,
   EquipoCreate,
   EquipoUpdate,
@@ -107,4 +108,17 @@ export async function eliminarCategoria(
 
 export async function getMetricasDashboard(): Promise<MetricasDashboard> {
   return request<MetricasDashboard>("/admin/dashboard/metricas")
+}
+
+export async function getDetalleIngresos(
+  anio?: number,
+  mes?: number,
+): Promise<DetalleIngresosResponse> {
+  const params = new URLSearchParams()
+  if (anio !== undefined) params.set("anio", String(anio))
+  if (mes !== undefined) params.set("mes", String(mes))
+  const qs = params.toString()
+  return request<DetalleIngresosResponse>(
+    `/admin/dashboard/ingresos${qs ? `?${qs}` : ""}`,
+  )
 }

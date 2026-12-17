@@ -134,6 +134,52 @@ export interface AdminProfile {
   username: string
 }
 
+export interface PuntoMensualDashboard {
+  mes: string
+  etiqueta: string
+  solicitudes: number
+  canceladas: number
+  ingresos_pagados: number
+  ingresos_proyectados: number
+}
+
+export interface PuntoTemporalSolicitudes {
+  clave: string
+  etiqueta: string
+  rango: string
+  solicitudes: number
+  canceladas: number
+  ingresos_pagados: number
+  ingresos_proyectados: number
+}
+
+export interface ResumenMesActual {
+  mes_etiqueta: string
+  solicitudes: number
+  solicitudes_mes_anterior: number
+  variacion_solicitudes_pct: number | null
+  ingresos_pagados: number
+  ingresos_proyectados: number
+  base_ingresos: "pagados" | "proyectados"
+  ingresos_actual: number
+  ingresos_anterior: number
+  variacion_ingresos_pct: number | null
+}
+
+export interface TopEquipoDashboard {
+  id_equipo: number
+  nombre_equipo: string
+  veces_arrendado: number
+  stock_actual: number
+}
+
+export interface UsoInventarioDashboard {
+  stock_total: number
+  unidades_comprometidas: number
+  unidades_en_arriendo: number
+  tasa_uso_pct: number
+}
+
 export interface MetricasDashboard {
   resumen_reservas: {
     total: number
@@ -159,6 +205,99 @@ export interface MetricasDashboard {
     fecha_devolucion: string
     estado_reserva: EstadoReserva
   }>
+  serie_mensual: PuntoMensualDashboard[]
+  serie_semanal: PuntoTemporalSolicitudes[]
+  serie_diaria: PuntoTemporalSolicitudes[]
+  variacion_semanal_pct: number | null
+  variacion_diaria_pct: number | null
+  resumen_mes_actual: ResumenMesActual
+  top_equipos: TopEquipoDashboard[]
+  uso_inventario: UsoInventarioDashboard
+}
+
+export interface MetodoPagoResumen {
+  metodo: string
+  total: number
+  transacciones: number
+}
+
+export interface IngresoMensualItem {
+  mes: number
+  clave: string
+  etiqueta: string
+  ingresos_pagados: number
+  ingresos_proyectados: number
+  transacciones_count: number
+  reservas_count: number
+}
+
+export interface IngresoSemanalItem {
+  semana_num: number
+  clave: string
+  etiqueta: string
+  rango: string
+  fecha_inicio: string
+  fecha_fin: string
+  ingresos_pagados: number
+  ingresos_proyectados: number
+  transacciones_count: number
+  reservas_count: number
+}
+
+export interface IngresoDiarioItem {
+  fecha: string
+  dia: number
+  dia_semana: string
+  etiqueta: string
+  ingresos_pagados: number
+  ingresos_proyectados: number
+  transacciones_count: number
+  reservas_count: number
+}
+
+export interface MovimientoPagoItem {
+  id_pago: number
+  id_reserva: number
+  cliente_nombre: string
+  fecha_pago: string
+  monto_pagado: number
+  metodo_pago: string
+}
+
+export interface DetalleIngresosResponse {
+  fecha_inicio_historico: string
+  anios_disponibles: number[]
+  anio_seleccionado: number
+  mes_seleccionado: number
+  meses_disponibles: number[]
+  resumen_anual: {
+    ingresos_pagados: number
+    ingresos_proyectados: number
+    transacciones_count: number
+    reservas_count: number
+    ticket_promedio: number
+    por_metodo_pago: MetodoPagoResumen[]
+  }
+  resumen_mes: {
+    mes: number
+    etiqueta: string
+    ingresos_pagados: number
+    ingresos_proyectados: number
+    transacciones_count: number
+    reservas_count: number
+    ticket_promedio: number
+    dias_con_movimiento: number
+    total_dias_mes: number
+    mejor_dia: {
+      fecha: string
+      etiqueta: string
+      monto: number
+    } | null
+  }
+  por_mes: IngresoMensualItem[]
+  por_semana: IngresoSemanalItem[]
+  por_dia: IngresoDiarioItem[]
+  movimientos_mes: MovimientoPagoItem[]
 }
 
 export interface ApiError {
